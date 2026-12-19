@@ -2,16 +2,19 @@
 Expand the name of the chart.
 */}}
 {{- define "generic.name" -}}
-{{- .Release.Name | trunc 63 | trimSuffix "-" }}
+{{- $name := .Release.Name -}}
+{{- if ne .Values.nameOverride nil -}}
+{{- $name = .Values.nameOverride -}}
+{{- end -}}
+{{- $name | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
-If release name contains chart name it will be used as a full name.
 */}}
 {{- define "generic.fullname" -}}
-{{- .Release.Name | trunc 63 | trimSuffix "-" }}
+{{- include "generic.name" . }}
 {{- end }}
 
 {{/*

@@ -35,20 +35,20 @@ tests:
         rules:
           - sessionPersistence:
               type: Cookie
-              sessionName: sticky-session
               absoluteTimeout: 1h
-              cookieConfig:
+              cookie:
+                name: sticky-session
                 lifetimeType: Permanent
     asserts:
       - equal:
           path: spec.rules[0].sessionPersistence.type
           value: Cookie
       - equal:
-          path: spec.rules[0].sessionPersistence.sessionName
+          path: spec.rules[0].sessionPersistence.cookie.name
           value: sticky-session
       - equal:
           path: spec.rules[0].sessionPersistence.absoluteTimeout
           value: 1h
       - equal:
-          path: spec.rules[0].sessionPersistence.cookieConfig.lifetimeType
+          path: spec.rules[0].sessionPersistence.cookie.lifetimeType
           value: Permanent

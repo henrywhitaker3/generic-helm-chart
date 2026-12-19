@@ -1,3 +1,6 @@
+# @schema type:[string, null]
+nameOverride: null
+
 # @schema type:[integer];minimum: 0
 # -- The number of replicas of the deployment
 replicaCount: 1

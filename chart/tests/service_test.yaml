@@ -13,6 +13,29 @@ tests:
           count: 1
       - isKind:
           of: Service
+      - equal:
+          path: metadata.name
+          value: RELEASE-NAME
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: RELEASE-NAME
+
+  - it: uses nameOverride for the name and selector label
+    set:
+      nameOverride: custom-name
+    asserts:
+      - equal:
+          path: metadata.name
+          value: custom-name
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: custom-name
+      - equal:
+          path: spec.selector["app.kubernetes.io/name"]
+          value: custom-name
+      - equal:
+          path: metadata.labels["app.kubernetes.io/instance"]
+          value: RELEASE-NAME
 
   - it: should create when service.enabled == true
     set:
